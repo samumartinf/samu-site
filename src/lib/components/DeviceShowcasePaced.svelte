@@ -45,7 +45,7 @@
                     Works everywhere you do
                 </h2>
                 <p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                    Seamlessly sync accross devices, from your 4k screen to your iPhone.
+                    Seamlessly sync across devices, from your 4k screen to your iPhone.
                 </p>
             </div>
         {/if}
