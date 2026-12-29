@@ -106,10 +106,10 @@ export function getAllWritingPosts(): WritingPost[] {
 // Static portfolio data that matches our markdown files
 export const portfolioItems: PortfolioItem[] = [
 	{
-		title: "Paced: Habit Tracker & Task Manager",
-		description: "One codebase, six platforms. iOS, Android, Linux, macOS, Windows, and web — all native, all synced in real time. Habits and tasks in one app. Works offline. No bloat.",
+		title: "Paced: One Codebase, Every Platform",
+		description: "Habits, tasks and projects in one app that runs natively on six platforms. Offline-first sync, a backend you can self-host in one command, an MCP server for AI agents, and an AGPL licence on the whole thing.",
 		image: "/images/paced/paced-hero.png",
-		tags: ["Svelte 5", "Tauri v2", "PocketBase", "PWA"],
+		tags: ["Svelte 5", "Tauri v2", "PocketBase", "MCP", "Offline-first"],
 		slug: "paced",
 		href: "/portfolio/paced",
 		externalUrl: "https://paced.app"

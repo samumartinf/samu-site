@@ -5,9 +5,9 @@
 
 	const metadata = {
 		title: "Paced: One Codebase, Every Platform",
-		description: "Habit tracker and task manager that runs natively on iOS, Android, Linux, macOS, Windows, and web — all from a single SvelteKit + Tauri codebase.",
+		description: "Habits, tasks and projects in one app that runs natively on iOS, Android, macOS, Windows, Linux and the web — offline-first, self-hostable, open source, and usable by AI agents over MCP.",
 		image: "/images/paced/paced-hero.png",
-		tags: ["Svelte 5", "Tauri v2", "PocketBase", "PWA", "Habit Tracking"]
+		tags: ["Svelte 5", "Tauri v2", "PocketBase", "MCP", "Offline-first", "Open Source"]
 	};
 </script>
 

@@ -114,6 +114,44 @@
 		border: none;
 	}
 
+	/* No typography plugin on this site — tables need their own rules */
+	:global(.prose table) {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 1.5rem 0;
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	:global(.prose thead) {
+		border-bottom: 2px solid var(--color-border);
+	}
+
+	:global(.prose th) {
+		text-align: left;
+		font-weight: 600;
+		color: var(--color-foreground);
+		padding: 0.5rem 0.75rem 0.5rem 0;
+		vertical-align: bottom;
+	}
+
+	:global(.prose td) {
+		color: var(--color-muted-foreground);
+		padding: 0.5rem 0.75rem 0.5rem 0;
+		border-bottom: 1px solid var(--color-border);
+		vertical-align: top;
+	}
+
+	:global(.prose tbody tr:last-child td) {
+		border-bottom: none;
+	}
+
+	:global(.prose td:first-child) {
+		color: var(--color-foreground);
+		font-weight: 500;
+		white-space: nowrap;
+	}
+
 	:global(.store-buttons) {
 		display: flex;
 		align-items: center;
@@ -139,6 +177,8 @@
 		margin: 0 !important;
 		box-shadow: none !important;
 		border-radius: 0 !important;
+		height: 2.5rem;
+		width: auto;
 	}
 
 	:global(.desktop-download) {
