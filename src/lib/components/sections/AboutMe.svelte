@@ -15,8 +15,7 @@
 
 			<div class="lg:col-span-7 lg:col-start-6">
 				<p class="lede">
-					I'm Samuel. I live in London, build trading systems, and cook far more than is strictly
-					necessary.
+					I'm Samuel. I live in London and build software for trading and portfolio management.
 				</p>
 				<p class="mt-6 text-muted-foreground">
 					I studied biomedical engineering at Imperial College London — a BEng and then an MEng —
@@ -30,11 +29,9 @@
 					that.
 				</p>
 				<p class="mt-4 text-muted-foreground">
-					Food is the other long-running project. I keep the recipes worth repeating at
-					<a class="text-link" href="/food">/food</a> — a four-course French dinner of roasted figs
-					with burrata, beef tartare with roasted bone marrow, duck confit and chocolate fondant is
-					the most ambitious thing on there. I usually have more than one book on the go, and I'm
-					easily led down rabbit holes: chess engines, ESP32s, the stubborn problems of offline sync.
+					Outside work I cook, and keep the recipes worth repeating at
+					<a class="text-link" href="/food">/food</a>. I also like hardware and the stubborn problems
+					of offline sync.
 				</p>
 
 				<dl class="mt-8 grid gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-2">

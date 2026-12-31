@@ -10,7 +10,7 @@
 		<div class="grid gap-8 lg:grid-cols-12 lg:gap-12">
 			<div class="lg:col-span-5">
 				<p class="eyebrow">04 — CataBox</p>
-				<h2 id="catabox-title" class="display display-lg mt-5">A story box for my niece.</h2>
+				<h2 id="catabox-title" class="display display-lg mt-5">CataBox: an NFC story player.</h2>
 				<ul class="mt-6 flex flex-wrap gap-x-3 gap-y-1">
 					{#each parts as part}
 						<li class="tag">{part}</li>
@@ -20,8 +20,8 @@
 
 			<div class="lg:col-span-6 lg:col-start-7">
 				<p class="lede">
-					CataBox is a DIY alternative to a Toniebox: an ESP32 inside a 3D-printed enclosure, with an
-					NFC reader and a small speaker.
+					CataBox is a DIY story player: an ESP32 inside a 3D-printed enclosure, with an NFC reader
+					and a small speaker. I built it for my niece.
 				</p>
 				<p class="mt-5 text-muted-foreground">
 					Each figurine carries an NFC tag. Put one on the box and its story plays; lift it and the

@@ -10,7 +10,7 @@
 		<div class="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
 			<div class="lg:order-2 lg:col-span-6">
 				<p class="eyebrow">03 — Taures</p>
-				<h2 id="taures-title" class="display display-lg mt-5">A chess engine I wrote to learn Rust.</h2>
+				<h2 id="taures-title" class="display display-lg mt-5">A chess engine in Rust.</h2>
 				<p class="mt-6 text-muted-foreground">
 					Taures is a chess engine and desktop app: board representation, legal move generation, and
 					a search built on alpha-beta pruning. The first version used plain arrays; moving to
@@ -18,9 +18,9 @@
 					play properly.
 				</p>
 				<p class="mt-4 text-muted-foreground">
-					The interface is Svelte inside a Tauri shell, so it runs on macOS, Windows and Linux. It
-					started as a learning project and still reads like one in places, but it plays a decent
-					game.
+					The interface is Svelte inside a Tauri shell, so it runs on macOS, Windows and Linux. I
+					started it to learn Rust properly; it now has a perft test suite and a usable desktop
+					interface.
 				</p>
 				<ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1">
 					{#each tags as tag}
