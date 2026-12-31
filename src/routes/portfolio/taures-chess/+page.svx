@@ -64,7 +64,7 @@ The most useful tests are in `src-tauri/tests/piece_move_test.rs`. They check in
 | Starting position | 20 | 400 | 8,902 | 197,281 |
 | Kiwi position (`r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 0`) | 48 | 2,039 | 97,862 | not asserted |
 
-Those are the standard legal perft numbers, and they are asserted in the test file. The caveat is in the helper. `perft` calls `get_all_moves_bitboard`, returns its length directly at depth one, and at deeper levels plays moves with `play_move(mv, false)`, which skips the piece-movement legality check. It never runs `remove_illegal_moves`. So the helper is counting pseudo-legal lines, not legal ones. It can agree with legal perft in positions where no pseudo-legal line leaves a king en prise in the counted plies, and disagree in positions with pins and checks. The committed assertions are encouraging, but they are not a proof that the legal move generator is correct, and the fourth ply of the Kiwi position is commented out.
+These are counts of legal sequences. The original test helper counted candidate moves instead. A pinned piece can have room to move, but moving it may expose its own king. Counting that move at the last level of the search gives the wrong answer even if the engine would reject it during play.
 
 The rest of the suite is uneven. `bitboard_test.rs` only checks that the starting position produces between 15 and 30 moves and that the white pawn bitboard has eight pawns. `performance_test.rs` compares `get_all_moves_for_color` with `get_all_moves_bitboard`, but the former now just calls the latter, so it compares a function with itself and measures no speed-up. Several tests in `piece_move_test.rs` (`check_duplicate_moves`, `check_undo_functionality`, `check_castling_legality`, `test_castling_through_check`, `check_move_validation_consistency`) print findings without asserting on them. The frontend unit test adds 1 + 2, and the Playwright test only checks that a heading is visible. They are scaffolding, not coverage.
 
@@ -72,7 +72,11 @@ The rest of the suite is uneven. `bitboard_test.rs` only checks that the startin
 
 At [revision 58ae479](https://github.com/samumartinf/taures/tree/58ae479), all four library tests passed, but two of the 51 integration tests failed. From the starting position, the depth-four count was 197,742 instead of 197,281. In the second position the depth-two count was 2,030 instead of 2,039. Those differences matter: a search that explores a different tree is not a like-for-like comparison.
 
-I also found a trap in my timing test. The function labelled “traditional” now delegates to the bitboard generator. Timing both functions tells me nothing about the cost of the old implementation.
+The most revealing case involved a rook moving from a1 to b1. Suddenly Black could no longer castle queenside. The code was checking whether **White’s** back rank was clear before letting **Black** castle. Both colours had their occupancy masks reversed.
+
+On a separate branch I corrected the masks, made the test helper count legal moves at every level and fixed how the engine handles rook captures, en passant and loading a position from FEN. With four new regression tests, all 55 integration tests and four library tests passed. The expected counts stayed the same. I checked the starting position through depth four and Kiwipete through depth three.
+
+The timings below describe the original revision, before those corrections. I also found a trap in my timing test. The function labelled “traditional” now delegates to the bitboard generator. Timing both functions tells me nothing about the cost of the old implementation.
 
 For a baseline, I built `cargo build --release --locked --bin performance_test` in `src-tauri` with Rust 1.96.0 on an Apple M1. I ran `target/release/performance_test` five times, each time starting a new process and searching the initial position at depths one through four in order. These are the elapsed search times, not build times.
 
@@ -88,7 +92,7 @@ The spread is large. These numbers describe one revision on one machine. They do
 
 In rough priority order:
 
-1. Make perft legal at every node and assert more positions, including known en passant, promotion and castling edge cases; turn the printing diagnostics into assertions.
+1. Extend the legal move counts to deeper positions and more promotion and castling edge cases.
 2. Replace FEN-string undo with a real make/unmake stack, and stop cloning the game inside legality filtering.
 3. Collapse the two search paths into one, with a single depth convention and terminal detection in both.
 4. Add move ordering, then quiescence, then a proper Zobrist-keyed transposition table cleared per search.
