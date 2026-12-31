@@ -1,96 +1,59 @@
 <script lang="ts">
-    // Components
-    import IpadMock from './devices/IpadMock.svelte';
-    import IphoneMock from './devices/IphoneMock.svelte';
-    import MacbookMock from './devices/MacbookMock.svelte';
-    import { fly, fade, scale } from 'svelte/transition';
-    import { onMount } from 'svelte';
+	import { mode } from 'mode-watcher';
 
-    let mounted = $state(false);
-    let sectionElement: HTMLElement;
+	import Kanban from '$lib/assets/screenshots/new/kanban.png';
+	import HomeLight from '$lib/assets/screenshots/new/home.png';
+	import HomeDark from '$lib/assets/screenshots/new/home-dark.png';
+	import Habits from '$lib/assets/screenshots/new/habits.png';
+	import Project from '$lib/assets/screenshots/new/project.png';
 
-    onMount(() => {
-        // Create intersection observer to trigger animations when section enters view
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        mounted = true;
-                        observer.disconnect(); // Only trigger once
-                    }
-                });
-            },
-            {
-                threshold: 0.3, // Trigger when 30% of the section is visible
-                rootMargin: '0px 0px -100px 0px' // Start animation slightly before fully in view
-            }
-        );
-
-        if (sectionElement) {
-            observer.observe(sectionElement);
-        }
-
-        return () => {
-            observer.disconnect();
-        };
-    });
+	const isDark = $derived(mode.current === 'dark');
 </script>
 
-<section bind:this={sectionElement} class="py-20 px-6">
-    <div class="max-w-7xl mx-auto">
-        <!-- Section header -->
-        {#if mounted}
-            <div class="text-center mb-16" in:fly={{ y: 50, duration: 800, delay: 100 }}>
-                <h2 class="text-4xl md:text-5xl font-light text-gray-900 dark:text-white mb-6">
-                    Works everywhere you do
-                </h2>
-                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                    Seamlessly sync across devices, from your 4k screen to your iPhone.
-                </p>
-            </div>
-        {/if}
+<section class="section" aria-label="Paced screenshots">
+	<div class="shell">
+		<p class="eyebrow">Paced · current screenshots</p>
+		<div class="mt-8 grid gap-5 lg:grid-cols-12 lg:items-start">
+			<figure class="lg:col-span-8">
+				<div class="frame aspect-[16/10]">
+					<img src={Kanban} alt="Paced Kanban board on desktop" loading="lazy" decoding="async" />
+				</div>
+				<figcaption class="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
+					Kanban on desktop
+				</figcaption>
+			</figure>
+			<figure class="lg:col-span-4">
+				<div class="frame mx-auto aspect-[780/1688] w-full max-w-[260px]">
+					<img
+						src={isDark ? HomeDark : HomeLight}
+						alt="Paced home screen on iPhone"
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+				<figcaption class="mt-2 text-center font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
+					Home on iPhone
+				</figcaption>
+			</figure>
+		</div>
 
-        <!-- Device mockups - Responsive design -->
-        
-        <!-- Desktop/Tablet: Overlapping style -->
-        {#if mounted}
-            <div class="hidden md:block relative h-[800px] max-w-6xl mx-auto">
-                <!-- MacBook mockup - Background layer (flies in from top) -->
-                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 z-10 scale-110" in:fly={{ y: -100, duration: 1000, delay: 200 }}>
-                    <MacbookMock view="task" message="Mac" />
-                </div>
-
-                <!-- iPad mockup - Left overlap (flies in from left) -->
-                <div class="absolute top-20 -left-14 z-20 transform rotate-[-12deg] scale-[0.65]" in:fly={{ x: -100, duration: 1000, delay: 400 }}>
-                    <IpadMock view="habit" orientation="portrait" kanban={false} message="iPad" />
-                </div>
-
-                <!-- iPhone mockup - Right overlap (flies in from right) -->
-                <div class="absolute top-28 right-4 z-30 transform rotate-[12deg] scale-[0.65]" in:fly={{ x: 100, duration: 1000, delay: 600 }}>
-                    <IphoneMock view="task" message="iPhone" />
-                </div>
-            </div>
-        {/if}
-
-        <!-- Mobile: Simple stacked layout -->
-        {#if mounted}
-            <div class="md:hidden space-y-12" in:fly={{ y: 100, duration: 1000, delay: 400 }}>
-                <!-- iPhone mockup - Featured on mobile -->
-                <div class="scale-[0.65]">
-                    <IphoneMock view="task" message="iPhone" />
-                </div>
-
-                <!-- iPad mockup - Secondary -->
-                <div class="scale-[0.65]">
-                    <IpadMock view="habit" orientation="portrait" kanban={false} message="iPad" />
-                </div>
-
-                <!-- MacBook mockup - Simplified for mobile -->
-                <div class="scale-[0.65]">
-                    <MacbookMock view="task" message="Mac" />
-                </div>
-            </div>
-        {/if}
-    </div>
+		<div class="mt-8 flex flex-wrap justify-center gap-4">
+			<figure>
+				<div class="frame aspect-[780/1688] w-[170px]">
+					<img src={Habits} alt="Paced habits on iPhone" loading="lazy" decoding="async" />
+				</div>
+				<figcaption class="mt-2 text-center font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
+					Habits
+				</figcaption>
+			</figure>
+			<figure>
+				<div class="frame aspect-[780/1688] w-[170px]">
+					<img src={Project} alt="Paced project progress on iPhone" loading="lazy" decoding="async" />
+				</div>
+				<figcaption class="mt-2 text-center font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
+					Project progress
+				</figcaption>
+			</figure>
+		</div>
+	</div>
 </section>
-  

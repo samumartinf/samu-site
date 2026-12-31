@@ -1,12 +1,11 @@
 <script lang="ts">
 	import { mode } from 'mode-watcher';
 
-	import MacTaskKanbanLight from '$lib/assets/screenshots/mac-task-kanban-light.png';
-	import MacTaskKanbanDark from '$lib/assets/screenshots/mac-task-kanban-dark.png';
-	import IphoneHabitLight from '$lib/assets/screenshots/iphone-habit-light.png';
-	import IphoneHabitDark from '$lib/assets/screenshots/iphone-habit-dark.png';
-	import IpadHabitLight from '$lib/assets/screenshots/ipad-habit-light.png';
-	import IpadHabitDark from '$lib/assets/screenshots/ipad-habit-dark.png';
+	import Kanban from '$lib/assets/screenshots/new/kanban.png';
+	import HomeLight from '$lib/assets/screenshots/new/home.png';
+	import HomeDark from '$lib/assets/screenshots/new/home-dark.png';
+	import Habits from '$lib/assets/screenshots/new/habits.png';
+	import Project from '$lib/assets/screenshots/new/project.png';
 
 	const appUrl = 'https://paced.app';
 	const sourceUrl = 'https://github.com/samumartinf/paced';
@@ -15,8 +14,8 @@
 	const playUrl = 'https://play.google.com/store/apps/details?id=app.paced.samuelmf&hl=en_GB';
 	const releasesUrl = 'https://github.com/samumartinf/paced/releases/latest';
 
-	// mode.current is undefined during prerender, so the light screenshots are in the static HTML
-	// and dark ones swap in after hydration when the visitor's mode is dark.
+	// mode.current is undefined during prerender, so the light screenshot is in the static HTML
+	// and the dark one swaps in after hydration when the visitor's mode is dark.
 	const isDark = $derived(mode.current === 'dark');
 
 	const details = [
@@ -58,9 +57,9 @@
 		</div>
 
 		<p class="lede mt-8 max-w-3xl">
-			I did not like any task manager on the App Store. Habits felt like tasks with a different
-			cadence. And no task app I had used synced reliably between my phone, laptop and iPad. So I
-			built my own, and it has grown into a small platform.
+			Paced started as a task and habit manager I wanted for myself. It is now an offline-first
+			platform: one SvelteKit codebase shipping native apps, desktop clients and a web app with a
+			backend you can host yourself.
 		</p>
 
 		<div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
@@ -76,58 +75,39 @@
 		<div class="mt-12 grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-8">
 			<figure class="lg:col-span-8">
 				<div class="frame aspect-[16/10]">
-					<img
-						src={isDark ? MacTaskKanbanDark : MacTaskKanbanLight}
-						alt="Paced Kanban board on macOS"
-						loading="lazy"
-						decoding="async"
-					/>
+					<img src={Kanban} alt="Paced Kanban board on desktop" loading="lazy" decoding="async" />
 				</div>
 				<figcaption class="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
-					Kanban on macOS
+					Kanban on desktop
 				</figcaption>
 			</figure>
 			<figure class="lg:col-span-4">
-				<div class="frame aspect-[3/4]">
+				<div class="frame mx-auto aspect-[780/1688] w-full max-w-[260px]">
 					<img
-						src={isDark ? IphoneHabitDark : IphoneHabitLight}
-						alt="Paced habit tracking on iPhone"
+						src={isDark ? HomeDark : HomeLight}
+						alt="Paced home screen on iPhone"
 						loading="lazy"
 						decoding="async"
 					/>
 				</div>
-				<figcaption class="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
-					Habits on iPhone
+				<figcaption class="mt-2 text-center font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
+					Home on iPhone
 				</figcaption>
 			</figure>
 		</div>
 
 		<div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-			<figure class="lg:col-span-5">
-				<div class="frame aspect-[3/4]">
-					<img
-						src={isDark ? IpadHabitDark : IpadHabitLight}
-						alt="Paced habit tracking on iPad"
-						loading="lazy"
-						decoding="async"
-					/>
-				</div>
-				<figcaption class="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
-					Habits on iPad
-				</figcaption>
-			</figure>
-
 			<div class="space-y-4 text-muted-foreground lg:col-span-7">
 				<p>
-					Paced began as an app I wanted for myself. It has been on the App Store since November 2025,
-					it is on Google Play, and I use it every day. Habits and tasks live in one place: streaks
-					and weekly goals, Kanban projects with due dates and reminders, and a home screen that
-					ranks what is overdue, due today and coming up next.
+					Paced has been on the App Store since November 2025, it is on Google Play, and I use it
+					every day. Habits and tasks live in one place: streaks and weekly goals, Kanban projects
+					with due dates and reminders, and a home screen that ranks what is overdue, due today
+					and coming up next.
 				</p>
 				<p>
 					Underneath, it is more platform than app. One SvelteKit codebase compiles for six targets,
-					with a PocketBase backend you can host yourself, a sync engine that keeps working offline,
-					a Swift widget for the iOS home screen, and an MCP server for AI assistants. It speaks
+					with a self-hostable PocketBase backend, a sync engine that keeps working offline, a
+					Swift widget for the iOS home screen, and an MCP server for AI assistants. It speaks
 					English and Spanish, in dark and light.
 				</p>
 				<p>
@@ -138,10 +118,24 @@
 				</p>
 				<p>
 					It is still deliberately small in scope. There are no roles, no SSO and no company
-					administration: it is built for a couple or a family, not an organisation. Every feature is
-					free; support is optional.
+					administration: it is built for a couple or a family, not an organisation. Every feature
+					is free; support is optional.
 				</p>
 			</div>
+
+			<figure class="lg:col-span-5">
+				<div class="flex items-start justify-center gap-4">
+					<div class="frame aspect-[780/1688] w-full max-w-[170px]">
+						<img src={Habits} alt="Paced habits on iPhone" loading="lazy" decoding="async" />
+					</div>
+					<div class="frame aspect-[780/1688] w-full max-w-[170px]">
+						<img src={Project} alt="Paced project progress on iPhone" loading="lazy" decoding="async" />
+					</div>
+				</div>
+				<figcaption class="mt-2 text-center font-mono text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
+					Habits and project progress
+				</figcaption>
+			</figure>
 		</div>
 
 		<dl class="mt-12 grid gap-x-10 gap-y-7 border-t border-border pt-8 sm:grid-cols-2">

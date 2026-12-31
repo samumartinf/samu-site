@@ -3,7 +3,7 @@
 
 	// Featured on the homepage in their own sections; CataBox included so it stays out of the
 	// archive once it is added to portfolioItems.
-	const featured = ['paced', 'losingalpha', 'taures-chess', 'catabox'];
+	const featured = ['paced', 'taures-chess', 'catabox'];
 
 	const items: PortfolioItem[] = getAllPortfolioItems().filter(
 		(item) => !featured.includes(item.slug)
@@ -21,8 +21,8 @@
 		</div>
 
 		<p class="mt-6 max-w-2xl text-muted-foreground">
-			Earlier work: research, robotics, and a few things built for modules and for fun. Kept here
-			because the details are worth remembering.
+			Earlier work: research, robotics and smaller experiments. Kept here because the details are
+			worth remembering.
 		</p>
 
 		<div class="mt-10 border-t border-border">
