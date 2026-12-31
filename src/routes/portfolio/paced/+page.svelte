@@ -1,23 +1,24 @@
 <script lang="ts">
 	import Content from './content.md';
 	import DeviceShowcasePaced from '$lib/components/DeviceShowcasePaced.svelte';
-	import { page } from '$app/stores';
+	import Seo from '$lib/components/Seo.svelte';
 
 	const metadata = {
 		title: "Paced: One Codebase, Every Platform",
-		description: "Habits, tasks and projects in one app that runs natively on iOS, Android, macOS, Windows, Linux and the web — offline-first, self-hostable, open source, and usable by AI agents over MCP.",
+		description: "Habits, tasks and projects in one app for iOS, Android, macOS, Windows, Linux and the web. Offline-first, self-hostable, AGPL-3.0, with an MCP server for AI assistants.",
 		image: "/images/paced/paced-hero.png",
 		tags: ["Svelte 5", "Tauri v2", "PocketBase", "MCP", "Offline-first", "Open Source"]
 	};
 </script>
 
-<svelte:head>
-	<title>{metadata.title}</title>
-	<meta name="description" content={metadata.description} />
-	<meta property="og:title" content={metadata.title} />
-	<meta property="og:description" content={metadata.description} />
-	<meta property="og:image" content={metadata.image} />
-</svelte:head>
+<Seo
+	title={`${metadata.title} — Samuel Martin Frias`}
+	description={metadata.description}
+	image={metadata.image}
+	imageAlt={metadata.title}
+	type="article"
+	tags={metadata.tags}
+/>
 
 <DeviceShowcasePaced />
-<Content  />
+<Content />

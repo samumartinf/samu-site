@@ -1,53 +1,39 @@
 ---
-title: "LosingAlpha: Trading Dashboard That Doesn't Lose Your Money (Hopefully)"
-description: "A fully customizable trading dashboard built with SvelteKit and AG Grid for real-time financial data visualization"
+title: "LosingAlpha: A Market-Data Prototype"
+description: "An early SvelteKit prototype for exploring market data: a PostgreSQL security master, ticker search, ECharts price charts and a session-based login."
 image: "/images/losingalpha/hero-dashboard.png"
-tags: ["SvelteKit", "AG Grid", "Financial", "Dashboard", "Widgets"]
+tags: ["SvelteKit", "ECharts", "Drizzle", "PostgreSQL", "Prototype"]
 ---
 
 # {title}
 
-Ever tried to track your trades and ended up more confused than a cat in a room full of laser pointers? Yeah, me too. That's why I built LosingAlpha - a trading dashboard that actually makes sense (and hopefully helps you not lose money).
+LosingAlpha is an early prototype of a trading dashboard. It is not a live product, and the repository does not contain trading logic: there are no orders, positions, P&L, risk calculations or widgets. What it does contain is a market-data overview, a security master and the authentication layer that would sit underneath that.
 
-**[🚀 Try LosingAlpha →](https://play-svelte.vercel.app/mainDashboard)**
+![LosingAlpha dashboard](/images/losingalpha/hero-dashboard.png)
 
-![LosingAlpha Dashboard](/images/losingalpha/hero-dashboard.png)
+[Explore the source on GitHub](https://github.com/samumartinf/losing-alpha). The market overview lives at `/app`.
 
-## 🎯 What It Does
+## What exists in the repository
 
-LosingAlpha is a fully customizable trading dashboard that gives you the financial data you need without the headache. Think of it as your personal financial command center - but without the stress of actually trading (that's on you, buddy).
-image.png
-- **Customizable Reports**: P&L, Positions, Trades - you name it, you can build it
-- **Widget-Based Dashboard**: Drag, drop, and arrange widgets like you're playing financial Tetris
-- **Real-Time Data**: Live risk and P&L updates (because waiting is so 2020)
-- **User-Friendly**: So easy your grandma could use it (if she was into day trading)
+- **Market overview** (`/app`): a market snapshot from CoinGecko for Bitcoin, Ethereum, Cardano and Solana, and SPY from Finnhub, refreshed every 60 seconds. An ECharts candlestick chart shows BTC/USD from Kraken, with 1D, 1W, 3M, 1Y, 5Y and MAX ranges.
+- **Ticker search and charts**: a ticker selector searches the local `security_master` table and loads daily OHLCV candles from Alpha Vantage into a second ECharts chart. Alpha Vantage can also be used as a fallback when the local search is empty.
+- **Security master**: a PostgreSQL table for symbol, name, last sale, net change, market cap, country, IPO year, sector and industry, populated from NASDAQ's listed-securities CSV by a script. A searchable table filters by symbol, name, sector and country, sorts on its columns and loads up to 1,000 rows. A detail page is keyed by symbol.
+- **Authentication**: a session-cookie login built on SvelteKit hooks, with Argon2id password hashes, sessions stored in PostgreSQL and a route guard that redirects unauthenticated requests to `/auth/login`.
 
-## 🛠️ Tech Stack
+## What is not there
 
-- **SvelteKit**: Because vanilla Svelte is so last year
-- **AG Grid**: The Swiss Army knife of data grids
-- **Widgets**: Because who doesn't love building blocks?
-- **Real-Time Updates**: Because stale data is like stale bread - nobody wants it
+The earlier card for this project described a fully customisable dashboard with drag-and-drop widgets, real-time P&L and AG Grid. None of that is in the code. The tables are built with TanStack Table, the charts with ECharts, and the data model has no trades or positions. The "real-time" path is a single market-data poll every 60 seconds.
 
-## 🚧 The Fun Part
+There are also some rough edges:
 
-Building this was like trying to teach a robot to dance - technically possible, but hilariously complex. The main challenge was making AG Grid play nice with SvelteKit while keeping everything customizable. 
+- The charts and ticker search call the data providers from the browser, so the API keys are shipped in the client bundle. A production deployment would need a server-side proxy.
+- The only unit test is a placeholder addition, and the E2E test only checks that the landing page has an `h1`.
+- The security-master table loads up to 1,000 rows; the pagination controls are placeholders, and the security detail page still has placeholder tabs and a disabled "View Price Chart" button.
 
-Widgets were the real MVP here. Users can create reports, build dashboards, and arrange everything just the way they like. It's like giving everyone their own personal Bloomberg terminal, but without the $24,000/year price tag.
+## What it was for
 
-## 🎉 Why It's Cool
-
-- **No More Excel Hell**: Say goodbye to manually updating spreadsheets
-- **Real-Time Everything**: Live data updates without refreshing (because who has time for that?)
-- **Customizable AF**: Make it look exactly how you want it
-- **Actually Works**: Unlike some trading platforms that crash when you need them most
-
-## 🚀 Try It Yourself
-
-Look, I could tell you all about the technical implementation, but honestly? Just go play with it. It's way more fun to use than to read about.
-
-**[🎮 Play with LosingAlpha →](https://play-svelte.vercel.app/mainDashboard)**
+The name was a joke, and the idea was to work out how a trading dashboard fits together: the session, the security master, the ticker lookup and the first chart. I did not get to the trading layer. I am keeping it public as a record of what I learned and of what I would build differently if I started again.
 
 ---
 
-*P.S. The name "LosingAlpha" is a joke. Please don't actually lose money trading. That's not cool.*
+*The name is a joke. Nothing here is trading or investment advice.*
