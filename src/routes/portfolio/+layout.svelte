@@ -74,6 +74,19 @@
 {/if}
 
 <style>
+	:global(.prose) {
+		overflow-wrap: anywhere;
+		min-width: 0;
+	}
+
+	@media (max-width: 768px) {
+		:global(.prose table) {
+			display: block;
+			max-width: 100%;
+			overflow-x: auto;
+		}
+	}
+
 	:global(.prose h1) {
 		font-size: 2.25rem;
 		font-weight: 700;

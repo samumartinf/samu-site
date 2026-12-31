@@ -319,7 +319,7 @@ plt.show()
 
 ![Model Comparison Results](/images/sbl/Intro_12_0.png)
 
-# Conclusion
+## Conclusion
 
 The SBL algorithm can be an effective way to estimate the parameters of a model. The package provides a simple way to define the state-space model, generate measurements and preprocess signals.
 
