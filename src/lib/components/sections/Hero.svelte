@@ -50,7 +50,7 @@
 					<span class="mx-2" aria-hidden="true">·</span>
 					<a
 						class="text-link"
-						href="https://linkedin.com/in/samumartinf"
+						href="https://www.linkedin.com/in/samuelmartinfrias/"
 						target="_blank"
 						rel="noopener noreferrer">LinkedIn</a
 					>

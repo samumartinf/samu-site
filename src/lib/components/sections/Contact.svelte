@@ -27,7 +27,7 @@
 					>
 					<a
 						class="btn btn-quiet"
-						href="https://linkedin.com/in/samumartinf"
+						href="https://www.linkedin.com/in/samuelmartinfrias/"
 						target="_blank"
 						rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a
 					>

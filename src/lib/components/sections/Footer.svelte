@@ -22,7 +22,7 @@
 			<li>
 				<a
 					class="nav-link"
-					href="https://linkedin.com/in/samumartinf"
+					href="https://www.linkedin.com/in/samuelmartinfrias/"
 					target="_blank"
 					rel="noopener noreferrer">LinkedIn</a
 				>

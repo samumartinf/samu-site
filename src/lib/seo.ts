@@ -25,7 +25,7 @@ export const DEFAULT_OG_IMAGE_ALT =
 
 /** Public social profiles that already appear on the homepage. */
 export const GITHUB_URL = 'https://github.com/samumartinf';
-export const LINKEDIN_URL = 'https://linkedin.com/in/samumartinf';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/samuelmartinfrias/';
 
 /**
  * Personal or family routes. They stay prerendered but are marked noindex and
