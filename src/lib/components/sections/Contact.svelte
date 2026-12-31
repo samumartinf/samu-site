@@ -1,51 +1,39 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button/index.js';
-	import Github from '@lucide/svelte/icons/github';
-	import Linkedin from '@lucide/svelte/icons/linkedin';
-	import Download from '@lucide/svelte/icons/download';
+	const cvHref = '/assets/Samuel-Martin-CV.pdf';
 </script>
 
-<!-- Contact Section -->
-<section id="contact" class="py-20 px-4">
-	<div class="max-w-4xl mx-auto text-center">
-		<h2 class="text-4xl md:text-5xl font-bold mb-8 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-			Let's Connect
-		</h2>
-		<p class="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto">
-			Interested in collaborating, discussing engineering challenges, or just want to chat about the latest in tech and finance? 
-			I'd love to hear from you.
-		</p>
-		
-		<div class="flex flex-wrap justify-center gap-4 sm:gap-6">
-			<a href="https://github.com/samumartinf" target="_blank" rel="noopener noreferrer">
-				<Button 
-					variant="outline" 
-					class="flex items-center gap-2 hover:bg-primary hover:text-primary-foreground transition-colors"
-				>
-					<Github class="h-5 w-5" />
-					GitHub
-				</Button>
-			</a>
-			
-			<a href="https://linkedin.com/in/samumartinf" target="_blank" rel="noopener noreferrer">
-				<Button 
-					variant="outline" 
-					class="flex items-center gap-2 hover:bg-primary hover:text-primary-foreground transition-colors"
-				>
-					<Linkedin class="h-5 w-5" />
-					LinkedIn
-				</Button>
-			</a>
-			
-			<a href="/assets/Samuel-Martin-CV.pdf" target="_blank">
-				<Button 
-					variant="outline" 
-					class="flex items-center gap-2 hover:bg-primary hover:text-primary-foreground transition-colors"
-				>
-					<Download class="h-5 w-5" />
-					CV
-				</Button>
-			</a>
+<section id="contact" class="section" aria-labelledby="contact-title">
+	<div class="shell">
+		<div class="grid gap-8 lg:grid-cols-12 lg:gap-12">
+			<div class="lg:col-span-5">
+				<p class="eyebrow">08 — Contact</p>
+				<h2 id="contact-title" class="display display-lg mt-5">Get in touch.</h2>
+			</div>
+
+			<div class="lg:col-span-6 lg:col-start-7">
+				<p class="lede">The quickest way to reach me is GitHub or LinkedIn.</p>
+				<p class="mt-5 max-w-xl text-muted-foreground">
+					I'm glad to talk about trading systems, offline-first software, open source, or a problem
+					you think I'd enjoy. The CV is there if you need the formal version, though the work above
+					is a better introduction.
+				</p>
+
+				<div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+					<a
+						class="btn btn-solid"
+						href="https://github.com/samumartinf"
+						target="_blank"
+						rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a
+					>
+					<a
+						class="btn btn-quiet"
+						href="https://www.linkedin.com/in/samuelmartinfrias/"
+						target="_blank"
+						rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a
+					>
+					<a class="text-link text-sm" href={cvHref} target="_blank" rel="noopener">CV (PDF)</a>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>

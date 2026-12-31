@@ -1,163 +1,105 @@
 # Portfolio Entry Guide
 
-Quick reference for adding new portfolio entries to the site.
+How to add a portfolio case study. The site is fully prerendered; every route is static HTML, and metadata is generated at build time.
 
-## 🚀 Quick Start (TL;DR)
+## Checklist
 
-1. Create folder: `src/routes/portfolio/project-name/`
-2. Create file: `+page.svx` in that folder
-3. Add frontmatter with required fields
-4. Write content in markdown
-5. Add images to `static/images/project-name/`
-6. Update `src/lib/content.ts` with portfolio entry
+1. Create `src/routes/portfolio/<slug>/` using kebab-case.
+2. Add the page: `+page.svx` (MDsveX with frontmatter), `+page.md`, or `+page.svelte` for custom layouts.
+3. Put images in `static/images/<project>/` and reference them from the page.
+4. Add an entry to `portfolioItems` in `src/lib/content.ts`.
+5. Run `pnpm build` and check the generated page and `/sitemap.xml`.
 
-## 📁 File Structure
+## Frontmatter
 
-```
-src/routes/portfolio/
-├── project-name/           # Kebab-case project name
-│   └── +page.svx          # Main content file
-└── ...
+For `+page.svx` and `+page.md`:
 
-static/images/
-├── project-name/           # Match folder name
-│   ├── hero-image.png     # Main project image
-│   └── other-images.jpg   # Additional screenshots
-└── ...
-```
+| Field | Required | Notes |
+| --- | --- | --- |
+| `title` | yes | Display title. Also used in `<title>` and Open Graph tags via `content.ts`. |
+| `description` | yes | One or two accurate sentences. Use the same text in `content.ts`. |
+| `image` | yes | Path under `/images/...`. Used as the Open Graph image. |
+| `tags` | yes | Short technology or category list. |
 
-## 📝 Creating a New Entry
-
-### Step 1: Create Project Folder
-```bash
-mkdir src/routes/portfolio/your-project-name
-```
-
-### Step 2: Create Content File
-Create `src/routes/portfolio/your-project-name/+page.svx`:
+Example:
 
 ```svx
 ---
-title: "Your Project Title"
-description: "Brief description for meta tags and cards"
-image: "/images/your-project-name/hero-image.png"
-tags: ["Tech1", "Tech2", "Category"]
+title: "Project name"
+description: "What the project is, in one or two plain sentences."
+image: "/images/project-name/hero.png"
+tags: ["Rust", "TypeScript"]
 ---
 
 # {title}
 
-Your markdown content goes here...
+Introductory paragraph.
 
-![Hero Image](/images/your-project-name/hero-image.png)
+## What it does
 
-## Section Headers
+## How it works
 
-Write your content using standard markdown.
+## Limitations
 ```
 
-### Step 3: Add Images
-Place images in `static/images/your-project-name/`:
-- `hero-image.png` - Main project screenshot/banner
-- Any additional images referenced in content
+## Metadata rules
 
-### Step 4: Update Portfolio List
-Add entry to `src/lib/content.ts` in the `portfolioItems` array:
+The portfolio layout (`src/routes/portfolio/+layout.svelte`) adds metadata to avoid gaps without duplicating tags:
 
-```typescript
+- `+page.svx` and `+page.md` detail routes render no head of their own. The layout emits `<title>`, description, Open Graph and Twitter tags from the matching `portfolioItems` entry in `content.ts`. If there is no matching entry, the title falls back to the humanised slug and the image to the site default, so add the `content.ts` entry.
+- `+page.svelte` detail routes are treated as self-managed. The layout emits nothing for them, so the page must render its own tags, ideally with `$lib/components/Seo.svelte`:
+
+```svelte
+<script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+
+	const metadata = {
+		title: 'Project name — Samuel Martin Frias',
+		description: 'What the project is, in one or two plain sentences.',
+		image: '/images/project-name/hero.png'
+	};
+</script>
+
+<Seo
+	title={metadata.title}
+	description={metadata.description}
+	image={metadata.image}
+	imageAlt="Short description of the image"
+	type="article"
+/>
+```
+
+Do not add `<title>`, `<meta name="description">`, canonical or Open Graph tags elsewhere: the root layout already sets canonical, `og:url`, `og:site_name`, `og:type` and `twitter:card`.
+
+## `content.ts` entry
+
+```ts
 {
-    title: "Your Project Title",
-    description: "Brief description for cards/meta tags",
-    image: "/images/your-project-name/hero-image.png",
-    tags: ["Tech1", "Tech2", "Category"],
-    slug: "your-project-name",
-    href: "/portfolio/your-project-name"
+	title: "Project name",
+	description: "What the project is, in one or two plain sentences.",
+	image: "/images/project-name/hero.png",
+	tags: ["Rust", "TypeScript"],
+	slug: "project-name",
+	href: "/portfolio/project-name"
 }
 ```
 
-## 🎨 Frontmatter Fields
+Keep the `slug` and `href` in step with the folder name. The sitemap discovers the route from the folder automatically; the portfolio index reads `portfolioItems`.
 
-| Field | Required | Description | Example |
-|-------|----------|-------------|---------|
-| `title` | ✅ | Project display name | `"Paced: Habit Tracker"` |
-| `description` | ✅ | SEO description | `"Full-stack habit tracker built with Svelte"` |
-| `image` | ✅ | Hero image path | `"/images/paced/hero.png"` |
-| `tags` | ✅ | Tech stack/categories | `["Svelte", "TypeScript", "PostgreSQL"]` |
+## Images
 
-## 📸 Image Guidelines
+- Hero / social image: 1200x630 is the usual target; existing assets are reused where they fit. Keep files reasonably small.
+- Paths start with `/images/<project>/`; use absolute paths from the site root.
+- Use accurate alt text that describes the screenshot rather than repeating the title.
 
-- **Hero Image**: 1200x630px (optimal for social sharing)
-- **Format**: PNG or JPG
-- **Size**: Keep under 500KB for performance
-- **Path**: Always start with `/images/project-name/`
+## Writing style
 
-## ✍️ Content Writing Tips
+- British English, first person, plain and specific.
+- Describe what the code actually does. Do not add speed-ups, awards, user numbers or compliance claims that the source does not support.
+- State limitations and prototype status where they apply.
+- Avoid emoji and marketing language.
+- Preserve existing public links (repository, demo, store listings).
 
-### Structure
-```markdown
-# {title}
+## Personal routes
 
-Brief engaging intro paragraph.
-
-![Hero Image](/images/project-name/hero.png)
-
-## 🎯 What It Does
-Clear explanation of the project.
-
-## 🛠️ Tech Stack
-List of technologies used.
-
-## 🚧 Implementation
-Technical details and challenges.
-
-## 🎉 Results/Impact
-What you achieved/learned.
-```
-
-### Tone
-- Keep it conversational and personal
-- Add humor where appropriate (see existing entries)
-- Include both technical depth and accessibility
-- Mention lessons learned and challenges faced
-
-## 🔗 Navigation
-
-Portfolio entries are automatically:
-- Listed on the main portfolio page (`/portfolio`)
-- Accessible via direct URL (`/portfolio/project-name`)
-- Included in site navigation
-
-## ✅ Checklist for New Entries
-
-- [ ] Created project folder with kebab-case name
-- [ ] Added `+page.svx` with proper frontmatter
-- [ ] All required frontmatter fields filled
-- [ ] Hero image added to static/images
-- [ ] Image paths in content are correct
-- [ ] Updated `src/lib/content.ts` with portfolio entry
-- [ ] Content follows established tone/style
-- [ ] Tags are relevant and consistent
-- [ ] Links are working (if any)
-- [ ] Tested locally before committing
-
-## 🎯 Examples
-
-Check existing entries for reference:
-- `/src/routes/portfolio/paced/+page.svx` - Full-stack web app
-- `/src/routes/portfolio/taures-chess/+page.svx` - Rust project
-- `/src/routes/portfolio/smart-baby-buggy/+page.svx` - Hardware project
-
-## 🚨 Common Mistakes
-
-- ❌ Using spaces in folder names (use kebab-case)
-- ❌ Forgetting leading slash in image paths
-- ❌ Missing or incomplete frontmatter
-- ❌ Images too large (>500KB)
-- ❌ Not testing locally first
-
-## 💡 Pro Tips
-
-- Use `{title}` in markdown to reference frontmatter title
-- Keep folder names short but descriptive
-- Group related images in project subfolders
-- Consider image optimization for better performance
-- Write for both technical and non-technical audiences
+Do not put personal or family routes under `portfolio/`. They are kept out of search indexes and feeds by `PRIVATE_ROUTE_PREFIXES` in `src/lib/seo.ts`; personal routes stay prerendered only.

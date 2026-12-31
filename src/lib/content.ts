@@ -107,7 +107,7 @@ export function getAllWritingPosts(): WritingPost[] {
 export const portfolioItems: PortfolioItem[] = [
 	{
 		title: "Paced: One Codebase, Every Platform",
-		description: "Habits, tasks and projects in one app that runs natively on six platforms. Offline-first sync, a backend you can self-host in one command, an MCP server for AI agents, and an AGPL licence on the whole thing.",
+		description: "Habits, tasks and projects in one app for iOS, Android, macOS, Windows, Linux and the web. Offline-first sync, a backend you can self-host, and an MCP server for AI assistants. AGPL-3.0.",
 		image: "/images/paced/paced-hero.png",
 		tags: ["Svelte 5", "Tauri v2", "PocketBase", "MCP", "Offline-first"],
 		slug: "paced",
@@ -115,33 +115,40 @@ export const portfolioItems: PortfolioItem[] = [
 		externalUrl: "https://paced.app"
 	},
 	{
-		title: "LosingAlpha: Trading Dashboard",
-		description: "A drag-and-drop trading dashboard I built because existing tools were either too expensive or too rigid. Custom widgets, real-time P&L, and a layouts system that lets you build exactly the view you need.",
+		title: "LosingAlpha: A Market-Data Prototype",
+		description: "An early prototype for a trading dashboard: a market overview, ECharts price charts, a PostgreSQL security master and ticker search. It has no order handling, positions, P&L or widgets; the repository is the market-data layer only.",
 		image: "/images/losingalpha/hero-dashboard.png",
-		tags: ["SvelteKit", "AG Grid", "Financial", "Dashboard"],
+		tags: ["SvelteKit", "ECharts", "Drizzle", "PostgreSQL", "Prototype"],
 		slug: "losingalpha",
-		href: "/portfolio/losingalpha",
-		externalUrl: "https://play-svelte.vercel.app/mainDashboard"
+		href: "/portfolio/losingalpha"
 	},
 	{
 		title: "Taures Chess Engine",
-		description: "A 300x speedup story. I built a chess engine in Rust as a way to learn the language, and accidentally discovered how bitboards turn a 2-second search into 8 milliseconds. Now it plays a decent game too.",
+		description: "A chess engine and desktop GUI in Rust, Svelte and Tauri, built as a way to learn Rust. It has bitboard move generation, alpha-beta search, a small opening book and a perft test suite; the README is honest about what is still rough.",
 		image: "/images/Taures/chessBanner.jpeg",
-		tags: ["Rust", "Algorithms", "Game Theory"],
+		tags: ["Rust", "Chess", "Bitboards", "Tauri"],
 		slug: "taures-chess",
 		href: "/portfolio/taures-chess"
 	},
 	{
+		title: "CataBox: an NFC Story Player",
+		description: "A DIY story box for my niece: an ESP32 reads a figurine's NFC tag and plays the matching MP3 from a microSD card. The v1 firmware is written and host-tested; hardware bring-up is next.",
+		image: "",
+		tags: ["ESP32", "NFC", "Firmware", "Hardware"],
+		slug: "catabox",
+		href: "/portfolio/catabox"
+	},
+	{
 		title: "ODE Composer",
-		description: "My award-winning M.Eng. thesis: a framework that discovers ODE systems from raw data using Sparse Bayesian Learning. Think of it as reverse-engineering nature's equations — given observations, find the math behind them.",
+		description: "My Best M.Eng. Thesis project: a Python framework that estimates ordinary differential equations from noisy measurements. Gaussian processes estimate the derivatives, then Sparse Bayesian Learning selects the terms. The worked example recovers a Lotka-Volterra system.",
 		image: "/images/sbl/WideScreen_GP.jpg",
-		tags: ["Python", "Bayesian Learning", "Research"],
+		tags: ["Python", "Sparse Bayesian Learning", "Gaussian Processes", "Research"],
 		slug: "sparse-bayesian-learning",
 		href: "/portfolio/sparse-bayesian-learning"
 	},
 	{
 		title: "Smart Baby Buggy",
-		description: "How do visually impaired parents navigate London with a baby? I led a team that built a buggy with LIDAR, ultrasound, computer vision, and haptic feedback — turning a stroller into a mobility aid.",
+		description: "A project to make a baby buggy usable for visually impaired parents in London. The team combined 2D LIDAR, ultrasound and an iPhone app to detect hazards, and communicated them through haptic feedback in the handlebar.",
 		image: "/images/babyBuggy/i_explain_stuff.png",
 		tags: ["LIDAR", "Machine Learning", "Accessibility"],
 		slug: "smart-baby-buggy",
@@ -149,7 +156,7 @@ export const portfolioItems: PortfolioItem[] = [
 	},
 	{
 		title: "Animal Inspired Robotics",
-		description: "A predator-prey simulation exploring how animals intercept moving targets. I built the simulation, then implemented the algorithms on a real robot with computer vision and obstacle avoidance.",
+		description: "An interactive simulation of target interception and a small robot that chases a moving target using a Pixy2 camera. The project was part of Imperial's Animal Locomotion and Bioinspired Robotics module.",
 		image: "/images/robotSimulation/banner_animal_robotics.jpeg",
 		tags: ["Python", "Computer Vision", "Robotics"],
 		slug: "animal-robotics",

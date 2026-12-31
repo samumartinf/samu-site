@@ -1,8 +1,20 @@
 <script lang="ts">
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import { onMount } from 'svelte';
+	import { page } from '$app/stores';
+	import Seo from '$lib/components/Seo.svelte';
+	import { getWritingPost } from '$lib/content';
+	import { formatReadableDate } from '$lib/seo';
 
 	let { children } = $props();
+
+	let slug = $derived($page.url.pathname.split('/').filter(Boolean).pop() ?? '');
+	let post = $derived(getWritingPost(slug));
+
+	const fallbackTitle = 'Fixing the iOS Black Bar Issue in Tauri v2 Apps';
+	const fallbackDescription =
+		'Why a black bar appears at the bottom of a Tauri v2 iOS app on first launch, and how setting contentInsetAdjustmentBehavior on the WKWebView scroll view fixes it.';
+	const fallbackDate = '2025-01-21';
 
 	onMount(() => {
 		// Add copy buttons to all pre elements
@@ -33,6 +45,16 @@
 	});
 </script>
 
+<Seo
+	title={`${post?.title ?? fallbackTitle} — Samuel Martin Frias`}
+	description={post?.description ?? fallbackDescription}
+	image="/images/tauri-ios-black-bar/blackbar.png"
+	imageAlt="iPhone screenshot showing a black bar at the bottom of a Tauri app on first launch"
+	type="article"
+	publishedTime={post?.date ?? fallbackDate}
+	tags={post?.tags ?? ['Tauri', 'iOS', 'Rust', 'Mobile']}
+/>
+
 <main class="min-h-screen pt-24 pb-20">
 	<div class="max-w-4xl mx-auto px-4">
 		<div class="mb-8">
@@ -41,6 +63,12 @@
 				Back to Writing
 			</a>
 		</div>
+
+		<p class="text-sm text-muted-foreground mb-6">
+			<time datetime={post?.date ?? fallbackDate}>{formatReadableDate(post?.date ?? fallbackDate)}</time>
+			<span aria-hidden="true"> · </span>
+			Samuel Martin Frias
+		</p>
 
 		<article class="prose prose-lg prose-gray dark:prose-invert max-w-none">
 			{@render children?.()}

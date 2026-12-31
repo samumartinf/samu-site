@@ -1,57 +1,58 @@
 ---
-title: "Engineering Vision: The Journey of Creating the Smart Baby Buggy"
-description: "Engineering solution for visually impaired parents using LIDAR, ultrasound sensors, and haptic feedback to navigate urban environments safely."
+title: "Engineering the Smart Baby Buggy"
+description: "An engineering solution for visually impaired parents, using LIDAR, ultrasound sensors and haptic feedback to navigate busy urban environments."
 image: "/images/babyBuggy/i_explain_stuff.png"
 tags: ["LIDAR", "Machine Learning", "Accessibility"]
 ---
 
 # {title}
 
-This project shows my work in a real life engineering challenge. Designing a baby buggy that is suitable for visually impaired parents to use in a busy and hectic city like London. From gathering requirements from user groups to iterative testing, this project was a rewarding and challenging ride.
+This project is my work on a real-world engineering challenge: designing a baby buggy that visually impaired parents can use in a busy city like London. From gathering requirements with user groups to iterative testing, it was a rewarding and demanding project.
 
 <iframe width="100%" height="400" src="https://www.youtube.com/embed/PRHf2Wq2_0M" title="Introducing the Smart Baby Buggy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-## Intro
-I was lucky enough to be the lead of a dedicated team of student designers at Imperial College London, I'm thrilled to share the story behind the creation of the Smart Baby Buggy. This project, which started as a simple project assignment to aid the visually impaired, transformed into a great example of accessible technology. Let me take you through the inspiration, technical challenges, and collaborative efforts that fueled this endeavor.
+## Introduction
+I led a dedicated team of student designers at Imperial College London, and I'm pleased to share the story behind the Smart Baby Buggy. What began as a coursework assignment to aid visually impaired people grew into a practical example of accessible technology. This is how it came about, the technical challenges we faced, and how the team worked together.
 
-## Inspiration and Conception
-Our journey began with an encounter with Ramona Williams, a resident of Fulham with a visionary idea. Ramona, who has been significantly sight-impaired from birth due to congenital toxoplasmosis, highlighted a crucial gap in mobility solutions for visually impaired parents. She envisioned a baby buggy that could safely guide users through the complexities of urban environments.
+## Inspiration and conception
+The project began with a conversation with a visually impaired resident of Fulham. She highlighted a gap in mobility solutions for visually impaired parents and described the baby buggy she envisioned: one that could guide users safely through busy urban environments.
 
-Motivated by Ramona's passion and the clear need for such an innovation, my team and I embraced the challenge. It wasn't just about engineering a product; it was about creating a tool that could significantly improve the quality of life for visually impaired individuals.
+Motivated by her input and the clear need, my team and I took on the challenge. It was not just about engineering a product, but about creating a tool that could improve quality of life for visually impaired parents.
 
-## The Technical Deep Dive
-The core of the Smart Baby Buggy lies in its use of LIDAR and ultrasound sensors, technologies typically found in the realm of self-driving cars. Integrating these into the compact form of a baby buggy presented its own set of challenges and learning opportunities.
+## The technical deep dive
+The core of the Smart Baby Buggy is its use of LIDAR and ultrasound sensors, the same kinds of sensing technologies found in self-driving cars. Fitting them into the compact form of a baby buggy brought its own challenges and learning opportunities.
 
-### LIDAR and Ultrasound: A Synergetic Approach
-We chose LIDAR for its accuracy in mapping environments and ultrasound sensors for their efficiency in obstacle detection. Combining these technologies allowed us to develop a wide field of hazard perception, ensuring the safety of both the parent and the child. The Lidar sensor was located underneath the buggy, allowing for accurate hazard detection at the wheel level. We used the US sensors for both redundancy and to detect more voluminous objects that might be protruding or dangerous at a height that would go undetected by the LIDAR sensor.
+### LIDAR and ultrasound: a synergistic approach
+We chose LIDAR for its accuracy in mapping the environment and ultrasound sensors for their efficiency in obstacle detection. Together they gave us a wide field of hazard perception, helping keep both parent and child safe. The LIDAR sensor sat underneath the buggy, where it could detect hazards accurately at wheel level. We used the ultrasound sensors both for redundancy and to detect larger objects that protrude at a height the LIDAR would miss.
 
-### Cost considerations:
+### Cost considerations
 
-As this is a rather niche product and there is an actual need behind it, we did not want to use expensive materials, sensors, or boards. While LIDAR is often considered expensive, this was a 2D LIDAR, inexpensive enough to be found in household cleaning robots. The ultrasound sensors, so commonly used in parking sensors for cars are very affordable and all the computation (besides the phone app) was done using arduino boards, keeping costs under $200 for the extra materials required for the buggy to be adapted.
+Because this is a niche product with a real need behind it, we avoided expensive materials, sensors and boards. Although LIDAR is often considered expensive, this was a 2D unit of the kind used in household cleaning robots. The ultrasound sensors are the same kind used in car parking sensors and are very affordable. Apart from the phone app, all the computation ran on Arduino boards, keeping the cost of the extra materials needed to adapt the buggy under $200.
 
-## The Haptic Feedback System
+## The haptic feedback system
 
-One of the most innovative aspects of the Smart Baby Buggy is the haptic feedback system integrated into the handlebar. This system communicates with the user through vibrations, alerting them to upcoming hazards. Designing this touch-based language was a fascinating process, conveying all the information that we usually get from visual feedback to vibrations in your hands was probably one of my favourite challenges of the project.
+One of the most innovative parts of the Smart Baby Buggy is the haptic feedback system built into the handlebar. It communicates with the user through vibrations that alert them to upcoming hazards. Designing this touch-based language was a fascinating process: translating information we normally get from vision into vibrations in the hands was one of my favourite challenges of the project.
 
-## Smartphone Integration and Processing
+## Smartphone integration and processing
 
-Incorporating a smartphone cradle and designing an app to recognize specific landmarks such as braille bumps added another layer of navigational aid. The information processed by the app is relayed through the vibration motors via bluetooth, and for more complex information, such as approaching a crossing, it would convey this information through audio. This dual approach offered a comprehensive solution for spatial awareness.
+A smartphone cradle and an app that recognises specific landmarks, such as braille bumps, added another layer of navigational aid. The app relays information to the vibration motors over Bluetooth and, for more complex information such as an approaching crossing, uses audio. This dual approach gave a fuller picture of the surroundings.
 
-## CNNs and Image Segmentation:
-To achieve an iPhone application that would be able to use Machine Learning models to do both simple segmentation and obstacle detection we used what at the time were cutting edge models and later provided some extra training data to fine-tune it. The final output aimed to look like this:
+## CNNs and image segmentation
+
+To build an iPhone app that could use machine-learning models for both simple segmentation and obstacle detection, we used what were then cutting-edge models and later supplied extra training data to fine-tune them. The intended output looked like this:
 
 ![App's vision](/images/babyBuggy/ImageSegmentation.png)
 
-This meant that we fine-tuned YOLOv3 for the object detection as we provided extra features to the last layer, including braille bumps, crosswalks, etc. This simple model could run in the iPhone app by taking frequent pictures and feeding them to the model. This gave us a ~15Hz output from the model.
+We fine-tuned YOLOv3 for object detection, adding extra outputs to the final layer, including braille bumps and crossings. The model ran in the iPhone app on frequent camera frames, giving an output rate of about 15 Hz.
 
-Based on the position of the iPhone, which was mounted to the buggy, we could get a rough estimate of the distance of the objects. Finally, we kept a buffer with the objects and the distance. This buffer was averaged every 1-5 seconds to provide auditory feedback.
+From the iPhone's mounting position on the buggy, we could roughly estimate the distance to objects. We kept a buffer of objects and their distances, averaged every 1–5 seconds, to drive the auditory feedback.
 
-The segmentation was running intercalated with the YOLOv3 model, and consisted in another fine-tuned model. The dataset was easier to find as there are some great publicly available models for self-driving cars. We enriched this with our own gathered data, to ensure we did not have any bias given that our model would mostly have a point of view from the side-walk instead of the road. However, we found the open-source datasets really useful.
+Segmentation ran alternately with the YOLOv3 model and used a second fine-tuned model. Its dataset was easier to assemble, because public datasets for self-driving cars are available. We added data we collected ourselves to reduce bias, since our model mostly saw the scene from the pavement rather than the road. The open-source datasets were still very useful.
 
-Finally, the estimated proximity to the side-walk was sent via bluetooth to the arduino main board, which was another input in the system, that was later combined with the Ultrasound and LIDAR information to provide the haptic feedback.
+Finally, the estimated proximity to the pavement was sent over Bluetooth to the Arduino main board, where it was combined with the ultrasound and LIDAR data to produce the haptic feedback.
 
-### A Collaborative Effort
-Working closely with Ramona Williams was an invaluable part of this project. Her insights into the challenges faced by visually impaired individuals helped shape our design philosophy, ensuring we remained focused on the real-world impact of our work.
+### A collaborative effort
+Working closely with the resident was an invaluable part of this project. Her insights into the challenges faced by visually impaired people helped shape our design philosophy and kept us focused on the real-world impact of our work.
 
 ### Reflections
-Reflecting on the development of the Smart Baby Buggy, I'm struck by the profound potential of engineering to make a real difference in people's lives. This project has been more than an academic exercise; it's a testament to the transformative power of empathetic design and innovation.
+Reflecting on the development of the Smart Baby Buggy, I'm struck by how much engineering can do for people's everyday lives. This project was more than an academic exercise: it showed the value of empathetic design and careful iteration.

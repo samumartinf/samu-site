@@ -2,7 +2,16 @@
 	let currentStep = 0;
 	let showConfetti = false;
 
-	const steps = [
+	interface Step {
+		title: string;
+		message: string;
+		emoji: string;
+		subtitle?: string;
+		final?: boolean;
+		image?: string;
+	}
+
+	const steps: Step[] = [
 		{
 			title: '¡Feliz Cumpleaños, Mamá!',
 			message: 'Tengo algunas sorpresas para ti...',

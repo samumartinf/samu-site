@@ -2,16 +2,23 @@
 	import { writingPosts } from '$lib/content';
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import Calendar from '@lucide/svelte/icons/calendar';
+	import Seo from '$lib/components/Seo.svelte';
 
 	function formatDate(dateString: string): string {
-		const date = new Date(dateString);
-		return date.toLocaleDateString('en-US', {
+		const date = new Date(`${dateString}T00:00:00Z`);
+		return date.toLocaleDateString('en-GB', {
 			year: 'numeric',
 			month: 'long',
-			day: 'numeric'
+			day: 'numeric',
+			timeZone: 'UTC'
 		});
 	}
 </script>
+
+<Seo
+	title="Writing — Samuel Martin Frias"
+	description="Technical notes by Samuel Martin Frias on building software, including Tauri, iOS, Rust and mobile development."
+/>
 
 <main class="min-h-screen pt-24 pb-20">
 	<div class="max-w-4xl mx-auto px-4">

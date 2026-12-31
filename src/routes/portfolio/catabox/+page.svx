@@ -1,0 +1,79 @@
+---
+title: "CataBox: an NFC Story Player"
+description: "An ESP32 story box for my niece: a figurine on the lid plays its story, lifting it pauses, and two buttons pause and restart. The firmware is written and host-tested; hardware bring-up is next."
+image: ""
+tags: ["ESP32", "NFC", "Firmware", "Hardware"]
+---
+
+# {title}
+
+CataBox is a small story box I am building for my niece. She puts a figurine on the lid and it plays that figurine's story. Lift the figurine and the story pauses; put it back and it carries on from the same spot. Two buttons handle pause and restart. There is no screen, no app and no network.
+
+It is a DIY project, not a product: an ESP32 devkit, a PN532 NFC reader, a MAX98357A I2S amplifier and a speaker, a microSD card and two 30 mm arcade buttons. Each figurine carries an NTAG213 or NTAG215 sticker and a magnet. One MP3 per figurine lives on the card, named after the tag's UID, so adding a story means reading the UID and renaming the file. The repository has the wiring diagram, assembly notes and a bring-up plan.
+
+**Status:** the v1 firmware is written and the state machine is covered by 31 host tests. The hardware has not been brought up yet. The next step is to verify the NFC reader, the SD card and the audio path separately on a breadboard, then assemble the box.
+
+## Why write the firmware?
+
+The story-box idea is not new, and there are mature open-source players. I started by looking at ESPuino, which already supports a web UI, FTP, OTA updates and play modes. It has more software than this project needs. V1 only has to read a tag, play one MP3, pause when the figurine is lifted, remember the position and respond to two buttons.
+
+So I wrote a minimal Arduino/PlatformIO firmware instead. The trade-off is deliberate: no WiFi, no web upload, no FTP, no OTA, no play modes and no runtime volume control. Stories are added by taking the microSD card out. What the project keeps is a codebase small enough to read in an evening and debug line by line.
+
+## The state machine
+
+The interesting part is not the audio; it is the small set of rules that decide when audio should play. Three inputs drive everything: the story that is currently loaded, whether that story's tag is on the box, and whether the user pressed pause.
+
+- The PN532 is polled every 100 ms. A tag counts as present when a read succeeds, and absent only after 500 ms without one, which debounces dropouts caused by the printed base and magnets.
+- While the current tag is still being seen, other readings are ignored. A second figurine only takes over after the first has been absent for 500 ms. Stacking figurines is not supported.
+- Pause is a separate flag from tag presence, so a parent's pause survives a child lifting the figurine and putting it back.
+- A story that finishes sets a latch, so leaving the figurine in place does not replay it. A missing or unreadable file sets another latch and blinks the status LED. Both clear when the tag is removed or the restart button is pressed.
+- Bookmarks are byte offsets stored in ESP32 non-volatile storage under the tag's UID. They are written every 10 seconds while playing and on pause or lift, and cleared when the story ends. Resume accuracy depends on the MP3 frames and is roughly ±2 seconds.
+- Restart requires the figurine to be on the box. It jumps to the start and plays, and is also the way out of a finished or failed file.
+
+Only 4-byte and 7-byte UIDs are accepted. The full transition table is in the v1 firmware design document in the repository.
+
+## Hardware
+
+| Part | Role |
+| --- | --- |
+| ESP32 devkit (WROOM-32 is enough; no PSRAM) | Runs the firmware and the state machine |
+| PN532 NFC module | Reads the figurine's UID over I2C |
+| MAX98357A I2S amplifier | Converts the I2S digital audio to an analogue output and drives the speaker |
+| microSD SPI module and FAT32 card | Holds the MP3s in `/stories/` |
+| Two 30 mm arcade buttons | Pause and restart |
+| Speaker, 4–8 Ω, 3 W | Sound |
+
+There is no custom PCB. The plan is a breadboard for bring-up and perfboard for the final build. The v1 design does not include a battery; the box runs from a 5 V USB supply.
+
+## Bring-up tooling
+
+Because the normal firmware waits for the SD card before it starts, one faulty subsystem would otherwise hide the rest. The repository includes separate diagnostic builds, each of which tests one thing:
+
+| Build | What it checks |
+| --- | --- |
+| `diag_i2c` | The I2C bus; the PN532 should appear at `0x24` |
+| `diag_nfc` | Reader initialisation and the UID of every tag tapped |
+| `diag_sd` | Card mount, type, size and the `/stories` listing |
+| `diag_audio` | SD mount, MP3 decode, I2S amplifier and speaker |
+| `diag_tone` | A 440 Hz test tone on the amplifier input |
+| `diag_e2e` | Real NFC, buttons and state machine, with a tone instead of an MP3 |
+
+The `diag_sd` build can also act as a card writer over USB serial, which means bring-up does not need a separate card reader. The normal build is useful too: when the card is missing it keeps retrying the mount, still polls the reader and prints the UIDs it sees, so the NFC side can be checked while a card problem is being fixed.
+
+The host tests run without hardware:
+
+```bash
+cd firmware
+pio test -e native
+pio run -e esp32dev
+```
+
+## What is still open
+
+The repository is at the end of the firmware phase. The hardware milestones are not done yet: flashing the real board, reading a tag through a printed base and magnet, confirming that the MP3 seek lands in the right place, and testing audio and NFC together. The enclosure and figurines are separate workstreams, so the current repository is the electronics and firmware, not a finished box.
+
+In short: a small piece of hardware with a testable core and a list of things still to prove.
+
+## Source
+
+[github.com/samumartinf/catabox](https://github.com/samumartinf/catabox) — firmware, wiring, assembly notes and the diagnostics.
