@@ -7,68 +7,43 @@
 		backgroundClass?: string;
 	}
 
-	let { showTitle = true, maxItems = 10, backgroundClass = 'bg-muted/20' }: Props = $props();
+	let { showTitle = true, maxItems = 10, backgroundClass = '' }: Props = $props();
 
 	const portfolioItems: PortfolioItem[] = getAllPortfolioItems();
-	const displayItems = portfolioItems.slice(0, maxItems);
+	const displayItems = $derived(portfolioItems.slice(0, maxItems));
 </script>
 
-<!-- Portfolio Section -->
-<section id="portfolio" class="px-4 py-20 {backgroundClass}">
-	<div class="mx-auto max-w-7xl">
-		{#if showTitle}
-			<h2
-				class="mb-16 bg-gradient-to-r from-primary to-accent bg-clip-text text-center text-4xl font-bold text-transparent md:text-5xl"
-			>
-				Portfolio
-			</h2>
-		{/if}
+<section id="portfolio" class={backgroundClass}>
+	{#if showTitle}
+		<h2 class="display display-lg mb-10">Portfolio</h2>
+	{/if}
 
-		<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
-			{#each displayItems as item}
-				<a href={item.href} class="block h-full w-full">
-					<article
-						class="group overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
-					>
-						<div class="relative h-48 overflow-hidden">
-							<img
-								src={item.image}
-								alt={item.title}
-								class="h-full w-full cursor-pointer object-cover transition-transform duration-300 group-hover:scale-110"
-							/>
-						</div>
-						<div class="p-6">
-							<h3
-								class="mb-3 text-xl font-bold text-card-foreground transition-colors group-hover:text-primary"
-							>
-								{item.title}
-							</h3>
-							<p class="mb-4 line-clamp-3 text-muted-foreground">
-								{item.description}
-							</p>
-							<div class="mb-4 flex flex-wrap gap-2">
-								{#each item.tags as tag}
-									<span class="rounded-full bg-primary/10 px-2 py-1 text-xs text-primary"
-										>{tag}</span
-									>
-								{/each}
-							</div>
-							<div class="flex items-center justify-between">
-								{#if item.externalUrl}
-									<a
-										href={item.externalUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm text-primary-foreground transition-colors hover:bg-primary/90"
-									>
-										🚀 Try Out
-									</a>
-								{/if}
-							</div>
-						</div>
-					</article>
-				</a>
-			{/each}
-		</div>
+	<div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+		{#each displayItems as item}
+			<article class="flex h-full flex-col border-t border-border pt-5">
+				{#if item.image}
+					<div class="frame mb-5 aspect-[16/10]">
+						<img src={item.image} alt="" loading="lazy" decoding="async" />
+					</div>
+				{/if}
+				<h3 class="display text-[1.35rem] leading-tight">
+					<a class="title-link" href={item.href}>{item.title}</a>
+				</h3>
+				<p class="mt-3 text-sm text-muted-foreground">{item.description}</p>
+				<ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1">
+					{#each item.tags as tag}
+						<li class="tag">{tag}</li>
+					{/each}
+				</ul>
+				<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+					<a class="text-link" href={item.href}>Case study <span aria-hidden="true">→</span></a>
+					{#if item.externalUrl}
+						<a class="text-link" href={item.externalUrl} target="_blank" rel="noopener noreferrer"
+							>Open demo <span aria-hidden="true">↗</span></a
+						>
+					{/if}
+				</div>
+			</article>
+		{/each}
 	</div>
 </section>

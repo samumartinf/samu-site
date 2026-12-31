@@ -1,117 +1,68 @@
-<script lang="ts">
-	import Code from '@lucide/svelte/icons/code';
-	import Cpu from '@lucide/svelte/icons/cpu';
-	import TrendingUp from '@lucide/svelte/icons/trending-up';
-
-	const achievements = [
-		{
-			icon: Code,
-			title: 'Best M.Eng. Thesis',
-			description: 'Imperial College London cohort winner for Sparse Bayesian Learning research'
-		},
-		{
-			icon: Cpu,
-			title: 'Smart Baby Buggy',
-			description: 'AI-powered navigation system for visually impaired parents'
-		},
-		{
-			icon: TrendingUp,
-			title: 'Algorithmic Trading Society',
-			description: "Co-founded Imperial's largest academic society with 600+ students"
-		}
-	];
-</script>
-
-<!-- About Section -->
-<section id="about" class="px-4 py-20">
-	<div class="mx-auto max-w-6xl">
-		<h2
-			class="mb-16 bg-gradient-to-r from-primary to-accent bg-clip-text text-center text-4xl font-bold text-transparent md:text-5xl"
-		>
-			About Me
-		</h2>
-
-		<div class="mb-20 grid items-center gap-12 md:grid-cols-2">
-			<div class="order-2 space-y-6 md:order-1">
-				<p class="text-lg leading-relaxed text-muted-foreground">
-					Hi! I'm someone who gets unreasonably excited about making <span
-						class="font-semibold text-primary">quality software</span
-					>,
-					<span class="font-semibold text-primary">mathematics</span>, and
-					<span class="font-semibold text-primary">biology</span>. My curiosity tends to drag me
-					down rabbit holes that somehow always end up being useful later 🤷‍♂️
-				</p>
-
-				<p class="text-lg leading-relaxed text-muted-foreground">
-					I studied <span class="font-semibold text-primary"
-						>Biomedical Engineering at Imperial</span
-					>
-					both bacherlor and master's degree. These days I work in
-					<span class="font-semibold text-primary">finance</span> (yes, I ended up in the bermuda triangle
-					of talent) building portfolio management systems, trading systems, and other financial
-					tools.
-				</p>
-
-				<p class="text-lg leading-relaxed text-muted-foreground">
-					My daily driver are <span class="font-semibold text-primary">C#</span>, <span class="font-semibold text-primary">TypeScript</span>, <span class="font-semibold text-primary">Rust</span>, and <span class="font-semibold text-primary">Python</span>. I have 6+ years of experience with 
-					<span class="font-semibold text-primary">Orchestrade</span> having built some of it, and more recently helping funds build with it. 
-					I'm perpetually curious about new tech, always have a book on the go, and probably know way too much about
-					completely random topics.
-				</p>
+<section id="about" class="section" aria-labelledby="about-title">
+	<div class="shell">
+		<div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+			<div class="lg:col-span-4">
+				<p class="eyebrow">07 — About</p>
+				<h2 id="about-title" class="display display-lg mt-5">About</h2>
+				<img
+					src="/images/profile.png"
+					alt="Samuel Martin Frias"
+					class="mt-8 aspect-[4/5] w-44 object-cover sm:w-52"
+					loading="lazy"
+					decoding="async"
+				/>
 			</div>
 
-			<div class="relative order-1 md:order-2">
-				<!-- Profile Images -->
-				<div class="mb-8 flex justify-center">
-					<div class="flex flex-col items-center gap-6 sm:flex-row">
-						<div class="relative">
-							<img
-								src="/images/profile.png"
-								alt="Samuel Martin Frias"
-								class="h-48 w-48 rounded-2xl object-cover shadow-xl sm:h-56 sm:w-56"
-							/>
-							<div class="mt-2 text-center text-sm text-muted-foreground">
-								The human (allegedly)
-							</div>
-						</div>
-						<div class="relative">
-							<img
-								src="/images/kira.png"
-								alt="Kira, the real star"
-								class="h-48 w-48 rounded-2xl object-cover shadow-xl sm:h-56 sm:w-56"
-							/>
-							<div class="mt-2 text-center text-sm font-medium text-primary">
-								The actually cute one ✨
-							</div>
-						</div>
-					</div>
-				</div>
+			<div class="lg:col-span-7 lg:col-start-6">
+				<p class="lede">
+					I'm Samuel. I live in London, build trading systems, and cook far more than is strictly
+					necessary.
+				</p>
+				<p class="mt-6 text-muted-foreground">
+					I studied biomedical engineering at Imperial College London — a BEng and then an MEng —
+					and co-founded Imperial's Algorithmic Trading Society while I was there. I've worked on
+					trading software ever since, including a long stretch helping build Orchestrade.
+				</p>
+				<p class="mt-4 text-muted-foreground">
+					I like problems where being right matters more than being clever, and tools that stay out
+					of the way. Most days I write C#, TypeScript, Rust or Python. Rust is what I reach for when
+					I want to understand something properly: Paced and Taures are both partly an excuse for
+					that.
+				</p>
+				<p class="mt-4 text-muted-foreground">
+					Food is the other long-running project. I keep the recipes worth repeating at
+					<a class="text-link" href="/food">/food</a> — a four-course French dinner of roasted figs
+					with burrata, beef tartare with roasted bone marrow, duck confit and chocolate fondant is
+					the most ambitious thing on there. I usually have more than one book on the go, and I'm
+					easily led down rabbit holes: chess engines, ESP32s, the stubborn problems of offline sync.
+				</p>
 
-				<div class="rounded-2xl border bg-card p-8 shadow-xl">
-					<h3 class="mb-4 text-2xl font-bold text-primary">The Essentials</h3>
-					<ul class="space-y-3 text-muted-foreground">
-						<li class="flex items-center">
-							<div class="mr-3 h-2 w-2 rounded-full bg-primary"></div>
-							☕ London, UK
-						</li>
-						<li class="flex items-center">
-							<div class="mr-3 h-2 w-2 rounded-full bg-primary"></div>
-							🎓 MEng Biomedical Engineering (Imperial)
-						</li>
-						<li class="flex items-center">
-							<div class="mr-3 h-2 w-2 rounded-full bg-primary"></div>
-							💼 Finance & Technology
-						</li>
-						<li class="flex items-center">
-							<div class="mr-3 h-2 w-2 rounded-full bg-primary"></div>
-							📚 Currently reading 3 books simultaneously
-						</li>
-						<li class="flex items-center">
-							<div class="mr-3 h-2 w-2 rounded-full bg-primary"></div>
-							🐦 @samumartinf everywhere
-						</li>
-					</ul>
-				</div>
+				<dl class="mt-8 grid gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-2">
+					<div>
+						<dt class="tag">Based</dt>
+						<dd class="mt-1 text-foreground">London</dd>
+					</div>
+					<div>
+						<dt class="tag">Work</dt>
+						<dd class="mt-1 text-foreground">
+							Trading systems; previously helped build Orchestrade
+						</dd>
+					</div>
+					<div>
+						<dt class="tag">Studied</dt>
+						<dd class="mt-1 text-foreground">
+							MEng Biomedical Engineering, Imperial College London
+						</dd>
+					</div>
+					<div>
+						<dt class="tag">Writes</dt>
+						<dd class="mt-1 text-foreground">C#, TypeScript, Rust, Python</dd>
+					</div>
+					<div>
+						<dt class="tag">Off the clock</dt>
+						<dd class="mt-1 text-foreground">Cooking, reading, hardware</dd>
+					</div>
+				</dl>
 			</div>
 		</div>
 	</div>
